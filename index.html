@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>LG Browser Test</title>
+</head>
+<body>
+    <h1>Test przeglądarki LG</h1>
+
+    <p id="result">Sprawdzam...</p>
+
+    <script>
+        if (typeof structuredClone === "undefined") {
+            document.getElementById("result").innerHTML =
+                "❌ structuredClone NIE JEST OBSŁUGIWANE";
+        } else {
+            document.getElementById("result").innerHTML =
+                "✅ structuredClone JEST OBSŁUGIWANE";
+        }
+    </script>
+</body>
+</html>
