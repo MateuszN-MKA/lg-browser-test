@@ -2,20 +2,54 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>LG Browser Test</title>
+    <title>LG Browser Test 2</title>
 </head>
 <body>
-    <h1>Test przeglądarki LG</h1>
+    <h1>Test polyfill</h1>
 
     <p id="result">Sprawdzam...</p>
 
     <script>
-        if (typeof structuredClone === "undefined") {
-            document.getElementById("result").innerHTML =
-                "❌ structuredClone NIE JEST OBSŁUGIWANE";
+        // Dodajemy structuredClone dla starszych przeglądarek
+        if (typeof window.structuredClone === "undefined") {
+            window.structuredClone = function (obj) {
+                if (obj === undefined) return undefined;
+                if (obj === null) return null;
+
+                return JSON.parse(JSON.stringify(obj));
+            };
+        }
+
+        // Sprawdzamy, czy funkcja została dodana
+        if (typeof window.structuredClone === "function") {
+
+            var original = {
+                name: "LG TEST",
+                number: 123,
+                nested: {
+                    value: "OK"
+                }
+            };
+
+            var copy = window.structuredClone(original);
+
+            if (
+                copy &&
+                copy.name === "LG TEST" &&
+                copy.number === 123 &&
+                copy.nested.value === "OK"
+            ) {
+                document.getElementById("result").innerHTML =
+                    "✅ POLYFILL DZIAŁA!<br><br>" +
+                    "structuredClone zostało dodane do przeglądarki LG.";
+            } else {
+                document.getElementById("result").innerHTML =
+                    "⚠️ Funkcja istnieje, ale test kopiowania nie przeszedł.";
+            }
+
         } else {
             document.getElementById("result").innerHTML =
-                "✅ structuredClone JEST OBSŁUGIWANE";
+                "❌ Nie udało się dodać structuredClone.";
         }
     </script>
 </body>
