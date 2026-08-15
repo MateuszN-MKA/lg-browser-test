@@ -2,38 +2,53 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>LG Fetch Test</title>
+    <title>LG Polyfill Test</title>
 </head>
 
-<body>
-    <h2>Test pobierania strony</h2>
-    <div id="result">Testuję...</div>
+<body style="font-family: Arial; padding: 30px;">
+
+<h1>LG + Cloudflare Test</h1>
+
+<div id="result">Uruchamiam test...</div>
 
 <script>
-    var result = document.getElementById("result");
+    try {
 
-    fetch("https://ekino.to/", {
-        method: "GET"
-    })
-    .then(function(response) {
-        result.innerHTML =
-            "✅ FETCH ZADZIAŁAŁ<br><br>" +
-            "Status HTTP: " + response.status;
-        
-        return response.text();
-    })
-    .then(function(text) {
-        result.innerHTML +=
-            "<br><br>Pobrano HTML: " +
-            text.length +
-            " znaków";
-    })
-    .catch(function(error) {
-        result.innerHTML =
-            "❌ FETCH NIE ZADZIAŁAŁ<br><br>" +
-            "Błąd:<br>" +
+        var data = {
+            name: "Mateusz",
+            number: 123,
+            nested: {
+                test: "DZIAŁA"
+            }
+        };
+
+        // Celowo używamy structuredClone.
+        // Na samym LG powinno się wywalić.
+        var copy = structuredClone(data);
+
+        if (
+            copy &&
+            copy.name === "Mateusz" &&
+            copy.number === 123 &&
+            copy.nested.test === "DZIAŁA"
+        ) {
+
+            document.getElementById("result").innerHTML =
+                "✅ structuredClone ZADZIAŁAŁ<br><br>" +
+                "Polyfill został uruchomiony przed kodem strony.";
+
+        } else {
+
+            document.getElementById("result").innerHTML =
+                "⚠️ structuredClone istnieje, ale wynik jest nieprawidłowy.";
+        }
+
+    } catch (error) {
+
+        document.getElementById("result").innerHTML =
+            "❌ BŁĄD:<br><br>" +
             error;
-    });
+    }
 </script>
 
 </body>
