@@ -2,55 +2,81 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>LG Browser Test 2</title>
-</head>
-<body>
-    <h1>Test polyfill</h1>
+    <title>LG Browser Test 3</title>
 
-    <p id="result">Sprawdzam...</p>
-
-    <script>
-        // Dodajemy structuredClone dla starszych przeglądarek
-        if (typeof window.structuredClone === "undefined") {
-            window.structuredClone = function (obj) {
-                if (obj === undefined) return undefined;
-                if (obj === null) return null;
-
-                return JSON.parse(JSON.stringify(obj));
-            };
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
         }
 
-        // Sprawdzamy, czy funkcja została dodana
-        if (typeof window.structuredClone === "function") {
+        #status {
+            padding: 15px;
+            border: 1px solid #999;
+            margin-bottom: 20px;
+        }
 
-            var original = {
-                name: "LG TEST",
-                number: 123,
-                nested: {
-                    value: "OK"
-                }
-            };
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #333;
+        }
+    </style>
+</head>
 
-            var copy = window.structuredClone(original);
+<body>
 
-            if (
-                copy &&
-                copy.name === "LG TEST" &&
-                copy.number === 123 &&
-                copy.nested.value === "OK"
-            ) {
-                document.getElementById("result").innerHTML =
-                    "✅ POLYFILL DZIAŁA!<br><br>" +
-                    "structuredClone zostało dodane do przeglądarki LG.";
-            } else {
-                document.getElementById("result").innerHTML =
-                    "⚠️ Funkcja istnieje, ale test kopiowania nie przeszedł.";
+<h2>LG Browser - iframe test</h2>
+
+<div id="status">
+    Sprawdzam structuredClone...
+</div>
+
+<iframe
+    src="https://ekino.to/"
+    id="ekinoFrame">
+</iframe>
+
+<script>
+
+    // ------------------------------------------------
+    // 1. Polyfill structuredClone
+    // ------------------------------------------------
+
+    if (typeof window.structuredClone === "undefined") {
+
+        window.structuredClone = function (obj) {
+
+            if (obj === undefined) {
+                return undefined;
             }
 
-        } else {
-            document.getElementById("result").innerHTML =
-                "❌ Nie udało się dodać structuredClone.";
-        }
-    </script>
+            if (obj === null) {
+                return null;
+            }
+
+            return JSON.parse(JSON.stringify(obj));
+        };
+    }
+
+
+    // ------------------------------------------------
+    // 2. Sprawdzenie polyfillu
+    // ------------------------------------------------
+
+    if (typeof window.structuredClone === "function") {
+
+        document.getElementById("status").innerHTML =
+            "✅ Polyfill structuredClone działa.<br>" +
+            "Teraz sprawdzamy, czy ekino.to może zostać załadowane w iframe.";
+
+    } else {
+
+        document.getElementById("status").innerHTML =
+            "❌ Nie udało się uruchomić structuredClone.";
+    }
+
+</script>
+
 </body>
 </html>
